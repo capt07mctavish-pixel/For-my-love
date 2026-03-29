@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Anshika ❤️</title>
+<style>
+  body {
+    background-color: #ffe6f2;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden; 
+  }
+  .card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 16px rgba(255, 102, 163, 0.2);
+    text-align: center;
+    max-width: 450px;
+    z-index: 10; 
+    position: relative;
+  }
+  h1 {
+    color: #ff66a3;
+    margin-bottom: 10px;
+  }
+  p {
+    color: #666;
+    font-size: 1.1em;
+    line-height: 1.6;
+  }
+  .main-heart {
+    color: #ff3385;
+    font-size: 3em;
+    margin-bottom: 10px;
+    display: inline-block;
+    animation: heartbeat 1.5s infinite;
+  }
+  
+  /* Styling for your photo */
+  .couple-photo {
+    width: 100%;
+    max-width: 250px;
+    border-radius: 15px; /* Gives the photo soft, rounded corners */
+    margin-bottom: 15px;
+    box-shadow: 0 4px 8px rgba(255, 102, 163, 0.3); /* Adds a soft pink shadow */
+    object-fit: cover;
+  }
+
+  @keyframes heartbeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.25); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.25); }
+    60% { transform: scale(1); }
+  }
+  .highlight {
+    color: #ff3385;
+    font-weight: bold;
+    font-size: 1.2em;
+  }
+  
+  button {
+    background-color: #ff66a3;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1.1em;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s, transform 0.2s;
+  }
+  button:hover {
+    background-color: #ff3385;
+    transform: scale(1.05); 
+  }
+
+  .floating-heart {
+    position: absolute;
+    color: #ff3385;
+    font-size: 2em;
+    animation: floatUp 4s ease-in forwards;
+    opacity: 0.8;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="main-heart">❤️</div>
+    
+    <img src="our-picture.jpg" alt="Anshika and Me" class="couple-photo">
+
+    <h1>Hello, Anshika!</h1>
+    <p>I love you more than words can say. You make every single day brighter, and I feel so incredibly lucky to have you in my life.</p>
+    <p>This little page is just a small reminder that you are my everything...</p>
+    <p class="highlight">And I can't wait to marry you someday. ✨</p>
+    
+    <button id="loveButton">I love you too! 💕</button>
+  </div>
+
+  <script>
+    document.getElementById('loveButton').addEventListener('click', function() {
+      for (let i = 0; i < 15; i++) {
+        createHeart();
+      }
+    });
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('floating-heart');
+      heart.innerHTML = '❤️';
+      
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = Math.random() * 2 + 3 + 's'; 
+      
+      document.body.appendChild(heart);
+      
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+  </script>
+</body>
+</html>
